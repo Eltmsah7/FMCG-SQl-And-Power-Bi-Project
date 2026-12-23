@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Calendar","Dim_Geography","Dim_Products","Dim_Promotions","Dim_Salesmen","Dim_Stores","Fact_Market_Share","Fact_Targets","Fact_Visits","Fact_Sales"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Dim_Calendar
+ref table Dim_Geography
+ref table Dim_Products
+ref table Dim_Promotions
+ref table Dim_Salesmen
+ref table Dim_Stores
+ref table Fact_Market_Share
+ref table Fact_Targets
+ref table Fact_Visits
+ref table Fact_Sales
+ref table _Measures
+ref table DateTableTemplate_63e0a9ff-87e2-43ff-8673-94c0f1ff190c
+ref table LocalDateTable_41ab533a-9368-47b2-8bd0-793d92e938a9
+
+ref cultureInfo en-US
+

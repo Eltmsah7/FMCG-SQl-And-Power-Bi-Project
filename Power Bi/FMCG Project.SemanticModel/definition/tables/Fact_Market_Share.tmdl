@@ -1,0 +1,133 @@
+table Fact_Market_Share
+	lineageTag: f31d78f9-4e3b-4507-9eec-b8df91658df7
+
+	column Date_Key
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: badac674-fe3c-4273-9b4b-864387ab7a4f
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c1d55887-bb78-47b9-b17d-af8909a6dcc2
+		summarizeBy: none
+		sourceColumn: Region_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand_Name
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 9522927c-99f1-4ac6-8d11-4883b0b84438
+		summarizeBy: none
+		sourceColumn: Brand_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume_Share_Percentage
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: e7135fea-ba62-4d56-a549-e39339be0f5d
+		summarizeBy: sum
+		sourceColumn: Volume_Share_Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value_Share_Percentage
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: e54aa3b0-0e10-4d48-9787-1421d69b38da
+		summarizeBy: sum
+		sourceColumn: Value_Share_Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Competitor_Price
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: db90cd76-2d08-48d1-a877-6e0cdf4a878c
+		summarizeBy: sum
+		sourceColumn: Competitor_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Availability_Status
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 58bc8771-3d85-4d50-98c7-a5e986404f3d
+		summarizeBy: none
+		sourceColumn: Availability_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shelf_Space_Share
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 77b9b7cc-a910-4832-a891-488f57bb7463
+		summarizeBy: sum
+		sourceColumn: Shelf_Space_Share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Norm_Volume_Share
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: e453465b-7de4-4017-ae8c-95dc8273b8df
+		summarizeBy: sum
+		sourceColumn: Norm_Volume_Share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Norm_Value_Share
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: a9776bd9-179a-4e84-892e-2652bf820098
+		summarizeBy: sum
+		sourceColumn: Norm_Value_Share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Norm_Shelf_Share
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: fc593024-da20-4fd7-af2e-e6f151a8c71b
+		summarizeBy: sum
+		sourceColumn: Norm_Shelf_Share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Market_Share = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Fact_Market_Share = Source{[Schema="dbo",Item="Fact_Market_Share"]}[Data]
+				in
+				    dbo_Fact_Market_Share
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

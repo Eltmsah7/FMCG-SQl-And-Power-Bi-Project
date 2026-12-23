@@ -1,0 +1,101 @@
+table Dim_Calendar
+	lineageTag: 13e30bb7-8ab2-4c6e-afe9-a01322c84f01
+	dataCategory: Time
+
+	column Date_Key
+		dataType: dateTime
+		isKey
+		isNullable: false
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 610f4aef-42ff-44c1-aceb-c92f55ec146c
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5e8b4d2d-02ab-4fe4-b0a4-cc2d2efb8de8
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 949c04ce-9925-4355-86aa-6f1bdf6718dc
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 36d14c1a-e621-4601-82fc-f47a29551863
+		summarizeBy: sum
+		sourceColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 557db814-2b7c-48ac-a683-d5e81e83485b
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: e5c5aa02-8c18-4d11-97b7-a9a5896d7b7d
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Start = DATE(YEAR(Dim_Calendar[Date_Key]), MONTH(Dim_Calendar[Date_Key]), 1)
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8a9b3aca-3e49-4035-8cf6-c5f094b6bc59
+
+	column Year_Month = YEAR(Dim_Calendar[Date_Key]) & "-" & RIGHT("0" & MONTH(Dim_Calendar[Date_Key]), 2)
+		dataType: string
+		lineageTag: 5f51a3f1-f334-4a59-b919-25d383a86c78
+		sortByColumn: Year_Month_Sort
+
+	column Year_Month_Sort = YEAR(Dim_Calendar[Date_Key]) * 100 + MONTH(Dim_Calendar[Date_Key])
+		dataType: int64
+		formatString: 0
+		lineageTag: 607241ed-7f42-400d-b962-f4e20afe8f49
+		summarizeBy: none
+
+	column Month_Length_Group = SWITCH(DAY(EOMONTH(Dim_Calendar[Date_Key], 0)), 28, "28-29 Days (Feb)", 29, "28-29 Days (Feb)", 30, "30-Day Months", "31-Day Months")
+		dataType: string
+		lineageTag: 0b97c001-bf5d-43d5-b37c-e5cf858bd415
+
+	partition Dim_Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Calendar = Source{[Schema="dbo",Item="Dim_Calendar"]}[Data]
+				in
+				    dbo_Dim_Calendar
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

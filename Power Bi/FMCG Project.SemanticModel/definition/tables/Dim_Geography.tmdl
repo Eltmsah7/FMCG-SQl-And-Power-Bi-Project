@@ -1,0 +1,72 @@
+table Dim_Geography
+	lineageTag: 6fed585d-3bc2-4d93-a994-148d4e7d0869
+
+	column Region_Key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 52e86de7-f6b2-4be9-8196-5ea9e53f5e2c
+		summarizeBy: none
+		sourceColumn: Region_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 67732b59-4f35-4900-8543-3756e1d17947
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: f229a170-32f6-4520-9bcf-9f44c645a4dc
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 6722a473-0cab-441c-9b40-18f47974046f
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population_Density
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: c4292a49-6085-4ac2-92e1-1a6391ae9a14
+		summarizeBy: none
+		sourceColumn: Population_Density
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse_Name
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 0094a888-885c-4340-b680-1a3c47479a17
+		summarizeBy: none
+		sourceColumn: Warehouse_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Geography = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Geography = Source{[Schema="dbo",Item="Dim_Geography"]}[Data]
+				in
+				    dbo_Dim_Geography
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

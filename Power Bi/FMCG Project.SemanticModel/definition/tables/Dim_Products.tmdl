@@ -1,0 +1,117 @@
+table Dim_Products
+	lineageTag: 11f03bf8-0e28-47bf-880a-ad6422336e94
+
+	column Product_Key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 54b6954d-54f4-4e0f-b6bc-4f69625d8b21
+		summarizeBy: none
+		sourceColumn: Product_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 4eeff2ba-ef05-4aec-863e-4d0ee30eb744
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 31e3e8aa-7919-47e8-b655-ac5dccdf8095
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Category
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 8acd6b39-26bf-49e6-beac-0c8d2361ca6c
+		summarizeBy: none
+		sourceColumn: Sub_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flavor
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 1153f924-ee55-42a5-8585-3f96fe5d1fad
+		summarizeBy: none
+		sourceColumn: Flavor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Cost
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: fbd215bd-8bda-42d6-8a2e-2f8b25971bc7
+		summarizeBy: none
+		sourceColumn: Unit_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Standard_Price
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: c94d8840-92ee-4e5c-8ea4-e9d3da5cbae1
+		summarizeBy: none
+		sourceColumn: Standard_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Capacity_Litre
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: ec236060-cfa4-48eb-a00f-12d85afa2104
+		summarizeBy: none
+		sourceColumn: Capacity_Litre
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Weight_Kg
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: 10d63aae-ab81-4c56-8bff-4568715bb524
+		summarizeBy: none
+		sourceColumn: Weight_Kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Shelf_Life_Days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: de26c8df-8b90-4f46-9274-c7f323b7e269
+		summarizeBy: none
+		sourceColumn: Shelf_Life_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Products = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Products = Source{[Schema="dbo",Item="Dim_Products"]}[Data]
+				in
+				    dbo_Dim_Products
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

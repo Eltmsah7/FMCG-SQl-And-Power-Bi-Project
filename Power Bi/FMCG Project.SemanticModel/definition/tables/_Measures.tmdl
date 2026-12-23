@@ -1,0 +1,437 @@
+table _Measures
+	lineageTag: ee9b6429-6392-4666-9ce3-f080e207cf27
+
+	measure 'Total Gross Sales' = SUM(Fact_Sales[Gross_Sales])
+		formatString: #,##0.00
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: cf77d8f5-4133-4633-8940-c48921c242a0
+
+	measure 'Total Discounts' = SUM(Fact_Sales[Discount_Amount])
+		formatString: #,##0.00
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 2e42d3cf-2c88-44f2-a061-d5854ba2f96e
+
+	measure 'Total Net Sales' = SUM(Fact_Sales[Net_Sales])
+		formatString: #,##0.00
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: f8affdba-7943-4b26-a755-d3487679e534
+
+	measure 'Total COGS' = SUM(Fact_Sales[COGS])
+		formatString: #,##0.00
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 130a8592-5a01-401c-a086-a4bdd5ef5a77
+
+	measure 'Gross Profit' = [Total Net Sales] - [Total COGS]
+		formatString: #,##0.00
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 5b3b0655-520b-4619-9cf3-cc3e4e060785
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Net Sales], 0)
+		formatString: 0.00%
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: fdd87b50-d2a4-427b-b8b0-9c18c41ea073
+
+	measure 'Avg Discount %' = DIVIDE([Total Discounts], [Total Gross Sales], 0)
+		formatString: 0.00%
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 39c258f9-0e6f-4f3d-83de-792731a2f96d
+
+	measure 'Total Transactions' = COUNTROWS(Fact_Sales)
+		formatString: #,##0
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: b36c1ce8-0955-4a7c-a99b-b2be52f94101
+
+	measure 'Total Cases Sold' = SUM(Fact_Sales[Quantity_Cases])
+		formatString: #,##0
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: ddc3a06d-fbbb-4eec-8004-20ecbd390404
+
+	measure 'Total Cases Returned' = SUM(Fact_Sales[Qty_Returned])
+		formatString: #,##0
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: fc946b14-ec2a-44f3-9dbf-79d928f94b7b
+
+	measure 'Return Rate %' = DIVIDE([Total Cases Returned], [Total Cases Sold], 0)
+		formatString: 0.00%
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 77fb726d-ef51-4856-a609-9127c54e2122
+
+	measure 'Wrong Order Txns' = CALCULATE(COUNTROWS(Fact_Sales), FILTER(VALUES(Fact_Sales[Return_Reason]), TRIM(Fact_Sales[Return_Reason]) = "Wrong Order"))
+		formatString: #,##0
+		displayFolder: 01. Core Sales & Margin
+		lineageTag: 2c061927-1b1b-4806-9b01-87d17f98a8a0
+
+	measure 'Active Sales Days' = DISTINCTCOUNT(Fact_Sales[Date_Key])
+		formatString: #,##0
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 51f4c0aa-6b7c-4ff0-a9ab-5c7499f317b8
+
+	measure 'Active Sales Days (Complete Months)' = CALCULATE(DISTINCTCOUNT(Fact_Sales[Date_Key]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1)))
+		formatString: #,##0
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 7b2bd036-f8f3-408d-97bd-a8e7e723f827
+
+	measure 'Net Sales (Complete Months)' = CALCULATE([Total Net Sales], KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1)))
+		formatString: #,##0.00
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 7f068cbb-5171-4833-b899-cdd77819a3f9
+
+	measure 'Total Target (Complete Months)' = CALCULATE(SUM(Fact_Targets[Target_Amount_EGP]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1)))
+		formatString: #,##0.00
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: ba6d5985-41ea-4b23-a316-5693874130cf
+
+	measure 'Target Variance' = [Net Sales (Complete Months)] - [Total Target (Complete Months)]
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: a25848d7-88e1-4183-83ec-92f1bf3fa97a
+
+	measure 'Target Achievement %' = DIVIDE([Net Sales (Complete Months)], [Total Target (Complete Months)], 0)
+		formatString: 0.00%
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 7e5db7b9-6f24-4a59-b9b3-d60992f47535
+
+	measure 'Avg Daily Sales' = DIVIDE([Net Sales (Complete Months)], [Active Sales Days (Complete Months)], 0)
+		formatString: #,##0.00
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 718bea8b-0bae-45c1-8016-5040735b804b
+
+	measure 'Avg Daily Target' = DIVIDE([Total Target (Complete Months)], [Active Sales Days (Complete Months)], 0)
+		formatString: #,##0.00
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: 888a1684-1e13-436d-af78-521b95d6e925
+
+	measure 'Months Hit Target' = COUNTROWS(FILTER(VALUES(Dim_Calendar[Month_Start]), Dim_Calendar[Month_Start] < DATE(2026, 4, 1) && [Target Achievement %] >= 1))
+		formatString: #,##0
+		displayFolder: 02. Target Alignment & Run-Rate
+		lineageTag: a59cc4a2-e23a-419b-acf1-c81a778d0876
+
+	measure 'Approved Promo Budget' = CALCULATE(SUM(Dim_Promotions[Promo_Budget]), KEEPFILTERS(Dim_Promotions[Promo_Key] <> 1))
+		formatString: #,##0.00
+		displayFolder: 03. Promotion Governance
+		lineageTag: f08da1a5-6197-4f44-b538-ae0b5d94943f
+
+	measure 'Actual Promo Spend' = CALCULATE(SUM(Fact_Sales[Discount_Amount]), KEEPFILTERS(Dim_Promotions[Promo_Key] <> 1))
+		formatString: #,##0.00
+		displayFolder: 03. Promotion Governance
+		lineageTag: 7a21ee12-6cbc-4d13-9ea3-84e7ee21f558
+
+	measure 'Budget Overrun EGP' = [Actual Promo Spend] - [Approved Promo Budget]
+		formatString: #,##0.00
+		displayFolder: 03. Promotion Governance
+		lineageTag: 2a98d5aa-5803-4c2f-b9f4-46293600f34c
+
+	measure 'Budget Multiple X' = DIVIDE([Actual Promo Spend], [Approved Promo Budget], 0)
+		formatString: 0.00"x"
+		displayFolder: 03. Promotion Governance
+		lineageTag: efcb466c-f10a-4c67-b48b-0cfbae8aa500
+
+	measure 'Direct Gross Loss EGP' = CALCULATE(SUMX(Fact_Sales, IF(Fact_Sales[COGS] > Fact_Sales[Net_Sales], Fact_Sales[Net_Sales] - Fact_Sales[COGS], 0)))
+		formatString: #,##0.00
+		displayFolder: 03. Promotion Governance
+		lineageTag: c515b5fb-31cd-48bf-abda-0291b7140642
+
+	measure 'Loss-Making Txns' = CALCULATE(COUNTROWS(Fact_Sales), FILTER(Fact_Sales, Fact_Sales[COGS] > Fact_Sales[Net_Sales]))
+		formatString: #,##0
+		displayFolder: 03. Promotion Governance
+		lineageTag: 9b9013a9-594f-4311-8c68-971e41d7f858
+
+	measure 'Min Qty Violations' = CALCULATE(COUNTROWS(Fact_Sales), FILTER(Fact_Sales, Fact_Sales[Promo_Key] <> 1 && Fact_Sales[Quantity_Cases] < RELATED(Dim_Promotions[Min_Qty_To_Apply])))
+		formatString: #,##0
+		displayFolder: 03. Promotion Governance
+		lineageTag: f4354189-b0e1-4bf1-a6af-f6d5548fcade
+
+	measure 'Promo Active Months' = CALCULATE(DISTINCTCOUNT(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Promotions[Promo_Key] <> 1), Fact_Sales)
+		formatString: #,##0
+		displayFolder: 03. Promotion Governance
+		lineageTag: 0d1904ba-f558-4024-b48e-15d5d3ece387
+
+	measure 'Total Visits' = COUNTROWS(Fact_Visits)
+		formatString: #,##0
+		displayFolder: 04. Field Force & GPS
+		lineageTag: 40e8b331-6f33-410b-a686-3256f1e6de3d
+
+	measure 'Visit Share %' = DIVIDE([Total Visits], CALCULATE([Total Visits], ALLSELECTED(Fact_Visits[GPS_Tier])), 0)
+		formatString: 0.00%
+		displayFolder: 04. Field Force & GPS
+		lineageTag: e603221d-15a5-4117-8063-d3c6cabca5e7
+
+	measure 'High Risk Visits' = CALCULATE(COUNTROWS(Fact_Visits), Fact_Visits[GPS_Distance_Check_Meters] > 500)
+		formatString: #,##0
+		displayFolder: 04. Field Force & GPS
+		lineageTag: 17b984df-e911-4bef-bda5-65fee31930e8
+
+	measure 'High Risk Visits %' = DIVIDE([High Risk Visits], [Total Visits], 0)
+		formatString: 0.00%
+		displayFolder: 04. Field Force & GPS
+		lineageTag: 885db60c-f279-455e-a87d-36bbbcfa9037
+
+	measure 'Strike Rate %' = DIVIDE(CALCULATE(COUNTROWS(Fact_Visits), FILTER(VALUES(Fact_Visits[Is_Ordered]), TRIM(Fact_Visits[Is_Ordered]) = "Yes")), [Total Visits], 0)
+		formatString: 0.00%
+		displayFolder: 04. Field Force & GPS
+		lineageTag: c94ab7a2-2248-485e-96f9-3b1a380c9402
+
+	measure 'Avg Visit Duration (Min)' = AVERAGE(Fact_Visits[Visit_Duration_Minutes])
+		formatString: 0.00
+		displayFolder: 04. Field Force & GPS
+		lineageTag: 7578ad88-3197-4441-959a-3b0a0919a2f6
+
+	measure 'Avg OOS Items' = AVERAGE(Fact_Visits[OOS_Items_Count])
+		formatString: 0.00
+		displayFolder: 04. Field Force & GPS
+		lineageTag: 35b584f7-462b-46d6-a671-fc1ca20b55a5
+
+	measure 'Avg Market Price' = AVERAGE(Fact_Market_Share[Competitor_Price])
+		formatString: #,##0.00
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: 09d57582-4f45-411e-b371-59d55b89cfe4
+
+	measure 'Availability %' = DIVIDE(CALCULATE(COUNTROWS(Fact_Market_Share), FILTER(VALUES(Fact_Market_Share[Availability_Status]), TRIM(Fact_Market_Share[Availability_Status]) = "Yes")), COUNTROWS(Fact_Market_Share), 0)
+		formatString: 0.00%
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: 8e5c46f8-d4bd-4efc-80ee-1dc1cf5b6de4
+
+	measure 'Avg Volume Share %' = AVERAGE(Fact_Market_Share[Norm_Volume_Share]) / 100
+		formatString: 0.00%
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: ebe24a57-5625-4204-94a5-541411013f25
+
+	measure 'Avg Value Share %' = AVERAGE(Fact_Market_Share[Norm_Value_Share]) / 100
+		formatString: 0.00%
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: 7787356e-639f-41c4-8965-6d5dbed4b58a
+
+	measure 'Avg Shelf Share %' = AVERAGE(Fact_Market_Share[Norm_Shelf_Share]) / 100
+		formatString: 0.00%
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: 465d0889-3441-4281-9751-f68d2686c730
+
+	measure 'Value vs Shelf Gap (pp)' = AVERAGE(Fact_Market_Share[Norm_Value_Share]) - AVERAGE(Fact_Market_Share[Norm_Shelf_Share])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: ec15edf6-5971-40e5-a300-e719f105c875
+
+	measure 'Shelf Efficiency Index' = DIVIDE(AVERAGE(Fact_Market_Share[Norm_Value_Share]), AVERAGE(Fact_Market_Share[Norm_Shelf_Share]), 0)
+		formatString: 0.00"x"
+		displayFolder: 05. Market Share & Shelf Efficiency
+		lineageTag: 11cb50de-85cc-41be-8faf-5066017691bf
+
+	measure 'Feb Daily Target' = CALCULATE([Avg Daily Target], KEEPFILTERS(Dim_Calendar[Month_Num] = 2))
+		formatString: #,##0.00
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 32164fbc-3a1e-443e-bcb2-3d522a330640
+
+	measure 'Feb Daily Burden %' = DIVIDE([Feb Daily Target] - [Avg Daily Sales], [Avg Daily Sales], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: e6745ee0-e0b3-4718-be34-10092788edce
+
+	measure 'Channel Sales Share %' = DIVIDE([Total Net Sales], CALCULATE([Total Net Sales], ALLSELECTED(Fact_Sales[Order_Source])), 0)
+		formatString: 0.0%
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 14082e9c-5928-48ba-a55b-74d97cd4ae25
+
+	measure 'Complete Months Count' = CALCULATE(DISTINCTCOUNT(Dim_Calendar[Month_Start]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1)))
+		formatString: #,##0
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: bdbd1985-5031-4a8a-8655-14e8a47eefa8
+
+	measure 'Uncontrolled Promos Count' = COUNTROWS(FILTER(VALUES(Dim_Promotions[Promo_Key]), Dim_Promotions[Promo_Key] <> 1 && [Budget Multiple X] > 1))
+		formatString: #,##0
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: e811d4b6-803e-4caa-a8f3-8ace9a481469
+
+	measure 'Total Active Promos' = CALCULATE(DISTINCTCOUNT(Dim_Promotions[Promo_Key]), KEEPFILTERS(Dim_Promotions[Promo_Key] <> 1))
+		formatString: #,##0
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 2e8f3984-407a-4ff7-a9cb-b7545cbaf843
+
+	measure 'Uncontrolled Promos Label' = [Uncontrolled Promos Count] & " / " & [Total Active Promos]
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: fd1d7a92-04d9-48ef-9946-678162a511d9
+
+	measure 'Peak Budget Overrun X' = MAXX(FILTER(VALUES(Dim_Promotions[Promo_Key]), Dim_Promotions[Promo_Key] <> 1), [Budget Multiple X])
+		formatString: 0.00"x"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 721de581-4269-45db-9027-e91856485dc4
+
+	measure 'Peak Overrun Promo Name' = VAR _PeakValue = [Peak Budget Overrun X] RETURN CALCULATE(FIRSTNONBLANK(Dim_Promotions[Promo_Name], 1), FILTER(VALUES(Dim_Promotions[Promo_Name]), [Budget Multiple X] = _PeakValue))
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 02617708-2078-4879-99cc-0f5563f7ffeb
+
+	measure 'Monthly Approved Budget Ceiling' = DIVIDE([Approved Promo Budget], 40, 0)
+		formatString: #,##0.00
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 02bbec39-7c76-440e-b491-cbbb490bbbec
+
+	measure 'Ordered Visits' = CALCULATE(COUNTROWS(Fact_Visits), FILTER(VALUES(Fact_Visits[Is_Ordered]), TRIM(Fact_Visits[Is_Ordered]) = "Yes"))
+		formatString: #,##0
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 253e625a-c3c1-4df4-94bf-507866291b7c
+
+	measure 'Active Salesmen Visits' = DISTINCTCOUNT(Fact_Visits[Salesman_Key])
+		formatString: #,##0
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 19413123-3717-4f9e-b99b-c2c2515ea1e1
+
+	measure 'OOS Gap %' = 1 - [Availability %]
+		formatString: 0.00%
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 715ba840-e8d3-461f-8e3d-7f7e2060eaa4
+
+	measure 'Market Leader Value Share %' = MAXX(VALUES(Fact_Market_Share[Brand_Name]), [Avg Value Share %])
+		formatString: 0.00%
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 1d558f3e-7825-4051-9c63-49d402890531
+
+	measure 'Market Leader Brand' = VAR TopShare = [Market Leader Value Share %] RETURN CALCULATE(FIRSTNONBLANK(Fact_Market_Share[Brand_Name], 1), FILTER(VALUES(Fact_Market_Share[Brand_Name]), [Avg Value Share %] = TopShare))
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: d7af84bf-fc81-44eb-be3c-5be976bb0a02
+
+	measure 'Top Shelf Efficiency X' = MAXX(VALUES(Fact_Market_Share[Brand_Name]), [Shelf Efficiency Index])
+		formatString: 0.00"x"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: f2fe2b16-76d9-4d25-a605-0ec71a0f12cb
+
+	measure 'Top Value vs Shelf Gap' = MAXX(VALUES(Fact_Market_Share[Brand_Name]), [Value vs Shelf Gap (pp)])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 3b3b4eed-af8c-4460-adad-bd8f84eb61c0
+
+	measure 'Price Range Label' = VAR MinP = MINX(VALUES(Fact_Market_Share[Brand_Name]), [Avg Market Price]) VAR MaxP = MAXX(VALUES(Fact_Market_Share[Brand_Name]), [Avg Market Price]) RETURN FORMAT(MinP, "0.00") & "-" & FORMAT(MaxP, "0.00") & " EGP Band"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 3ba81596-31bf-436f-bb77-883890160d7f
+
+	measure 'Pill P1 Margin' = FORMAT([Gross Margin %], "0.00%") & " Gross Margin"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 9af75f18-e180-47e6-922c-2840b383ce94
+
+	measure 'Pill P1 Months Hit' = [Months Hit Target] & " / " & [Complete Months Count] & " Complete Months Hit"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 816b8c1c-964a-4bc6-bc89-854efc64263e
+
+	measure 'Pill P1 Return' = "Flat Run-Rate (" & FORMAT([Return Rate %], "0.00%") & " Return)"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 5c426d57-7ad3-42c9-8e7a-2ac672fa66c4
+
+	measure 'Pill P1 Feb Burden' = FORMAT([Feb Daily Burden %], "+0.0%;-0.0%") & " Unfair Daily Burden"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: b45bddde-c4c6-4e2a-a656-0dbcc3d05690
+
+	measure 'Pill P2 Uncontrolled' = "Active All 40 Months"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 5dadd5f0-2cd6-425f-9778-fbaf7d05f47c
+
+	measure 'Pill P2 Direct Loss' = "Promo #5 & #21 (>26%)"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 7d2e0875-34f8-4973-b449-9d2b30af02ee
+
+	measure 'Pill P2 MinQty' = DISTINCTCOUNT(Fact_Sales[Salesman_Key]) & " Salesmen • 0 Rate Errors"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 1a87138c-aadc-4b32-9b5a-88fa5c1118cc
+
+	measure 'Pill P3 Salesmen' = [Active Salesmen Visits] & " Active Salesmen"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 22fe9637-e5f8-421b-aab3-614752815b30
+
+	measure 'Pill P3 Remote' = FORMAT([High Risk Visits], "#,##0") & " Remote Check-ins"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 717c73da-5557-415a-b3e1-28b7e64f84ba
+
+	measure 'Pill P3 Orders' = FORMAT([Ordered Visits], "#,##0") & " Orders • Flat Across Tiers"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: a66d7801-7fce-443f-8704-bd7e3665583b
+
+	measure 'Pill P3 OOS' = FORMAT([Avg OOS Items], "0.00") & " Avg OOS Items"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 2cbb2af5-e8ea-4c5b-a13c-1815c5c13a17
+
+	measure 'Pill P4 Leader' = [Market Leader Brand] & " • Tight Parity"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: c5bee35d-98e8-41b3-a708-5f7a52853dba
+
+	measure 'Pill P4 TopGap' = FORMAT([Top Value vs Shelf Gap], "+0.00;-0.00") & " pp Value vs Shelf Gap"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 7a42e583-f31b-4eac-a4c7-7f8f70e000fb
+
+	measure 'Pill P4 OOS' = FORMAT([OOS Gap %], "0.00%") & " OOS Opportunity"
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 40b4dae4-1a10-450d-ba28-51b9b7c4028a
+
+	measure 'Color Month Length' = SWITCH(SELECTEDVALUE(Dim_Calendar[Month_Length_Group]), "31-Day Months", "#0D9488", "30-Day Months", "#F59E0B", "28-29 Days (Feb)", "#DC2626", "#64748B")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 0fac09a6-0c8f-41da-a559-2be758b84946
+
+	measure 'Color Achievement Pill' = VAR Val = [Target Achievement %] RETURN IF(Val >= 1, "#0D9488", IF(Val >= 0.91, "#F59E0B", "#DC2626"))
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: a0774466-89e7-489f-9133-5e5fff0c69d9
+
+	measure 'Color Margin Floor' = IF([Avg Discount %] > 0.26, "#DC2626", "#0D9488")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: f5a0adc8-fcbd-4b2b-a2b7-ba3d10a48c3c
+
+	measure 'Color Promo Margin Pill' = VAR M = [Gross Margin %] RETURN IF(M < 0.05, "#DC2626", IF(M < 0.10, "#F59E0B", "#0D9488"))
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: cea75437-c332-431a-ac54-fa505d5469dd
+
+	measure 'Color Overrun Bar' = IF([Budget Multiple X] >= 30, "#DC2626", "#F59E0B")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: b9eb4502-06c1-4532-80fd-342a62645745
+
+	measure 'Color GPS Tier' = SWITCH(SELECTEDVALUE(Fact_Visits[GPS_Tier]), "1. Valid GPS (<= 100m)", "#0D9488", "2. Warning GPS (101-500m)", "#F59E0B", "3. High Risk (> 500m)", "#DC2626", "#64748B")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 949fcd29-cace-4e51-afa8-bafd043e7761
+
+	measure 'Color Value Shelf Gap' = IF([Value vs Shelf Gap (pp)] >= 0, "#0D9488", "#DC2626")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: ee6c0f8d-bae2-41f8-8d0b-5597f4dceb9c
+
+	measure 'Color Efficiency Pill' = VAR E = [Shelf Efficiency Index] RETURN IF(E >= 1.01, "#0D9488", IF(E >= 0.99, "#475569", "#DC2626"))
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: d123af3d-a2bb-475d-8a08-cee2ac50ca09
+
+	measure 'SVG Sparkline Net Sales' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Total Net Sales]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230D9488' stop-opacity='0.35'/><stop offset='1' stop-color='%230D9488' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%230D9488' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 2ac7f3ab-8f5d-4c77-a98a-114058ebe0fc
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline Achievement' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Target Achievement %]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23F59E0B' stop-opacity='0.35'/><stop offset='1' stop-color='%23F59E0B' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%23F59E0B' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 4e916c0f-8866-43f6-863b-dcf5b3151b54
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline Daily Sales' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Avg Daily Sales]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230D9488' stop-opacity='0.35'/><stop offset='1' stop-color='%230D9488' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%230D9488' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: d4bd6f2a-75d1-4998-8ef7-0a8eb61baf46
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline Daily Target' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Avg Daily Target]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23DC2626' stop-opacity='0.35'/><stop offset='1' stop-color='%23DC2626' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%23DC2626' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 85d94219-baf6-479e-97d8-b4eab5101fbd
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline Direct Loss' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Direct Gross Loss EGP]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23DC2626' stop-opacity='0.35'/><stop offset='1' stop-color='%23DC2626' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%23DC2626' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 8d6cf5cb-b298-43cd-987b-cdc9b2a748f5
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline Visits' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [Total Visits]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230D9488' stop-opacity='0.35'/><stop offset='1' stop-color='%230D9488' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%230D9488' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 89291c19-ce3c-43ff-8a2c-71712161c739
+		dataCategory: ImageUrl
+
+	measure 'SVG Sparkline High Risk GPS' = VAR _Data = FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Dim_Calendar[Year_Month]), KEEPFILTERS(Dim_Calendar[Date_Key] < DATE(2026, 4, 1))), "@v", [High Risk Visits]), NOT ISBLANK([@v])) VAR _N = COUNTROWS(_Data) VAR _Min = MINX(_Data, [@v]) VAR _Max = MAXX(_Data, [@v]) VAR _Pts = CONCATENATEX(_Data, VAR _M = Dim_Calendar[Year_Month] VAR _X = INT(DIVIDE((COUNTROWS(FILTER(_Data, Dim_Calendar[Year_Month] < _M)) + 0) * 1000, _N - 1)) + 0 VAR _Y = INT(280 - DIVIDE([@v] - _Min, _Max - _Min, 0.5) * 260) RETURN _X & "," & _Y, " ", Dim_Calendar[Year_Month], ASC) RETURN IF(_N >= 2, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23DC2626' stop-opacity='0.35'/><stop offset='1' stop-color='%23DC2626' stop-opacity='0'/></linearGradient></defs><polygon fill='url(%23g)' points='0,300 " & _Pts & " 1000,300'/><polyline fill='none' stroke='%23DC2626' stroke-width='3' vector-effect='non-scaling-stroke' points='" & _Pts & "'/></svg>")
+		displayFolder: 06. Visuals & Formatting
+		lineageTag: 09617310-8ba9-4ca0-8682-b21b2b7bf143
+		dataCategory: ImageUrl
+
+	column Dummy
+		isHidden
+		lineageTag: 5de1fcfc-07f9-4265-9067-5445d15184ff
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Dummy", 1)
+

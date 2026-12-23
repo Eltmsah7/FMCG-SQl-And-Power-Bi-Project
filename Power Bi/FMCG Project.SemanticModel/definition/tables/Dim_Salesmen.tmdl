@@ -1,0 +1,92 @@
+table Dim_Salesmen
+	lineageTag: 5dfa6c1b-cf9b-40d8-bed7-c62947460bae
+
+	column Salesman_Key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7de66031-102d-4f65-b208-08592d4811c0
+		summarizeBy: none
+		sourceColumn: Salesman_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesman_Name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 7a81342e-3870-42dd-ad55-11ee0c8b9d3f
+		summarizeBy: none
+		sourceColumn: Salesman_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor_Name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 7e17dae3-c410-4bbc-bf4e-bd17eff907a7
+		summarizeBy: none
+		sourceColumn: Supervisor_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: d1829479-7a0e-4b88-a375-2d9eb5269e8d
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commission_Rate
+		dataType: double
+		sourceProviderType: decimal(5, 3)
+		lineageTag: 98d74266-2beb-4c88-9261-a083631d38e5
+		summarizeBy: sum
+		sourceColumn: Commission_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hiring_Date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: b220025d-4157-4ef7-9170-38db59f31822
+		summarizeBy: none
+		sourceColumn: Hiring_Date
+
+		variation Variation
+			isDefault
+			relationship: 6f6786c7-b705-4f4d-9781-9a200433fbcc
+			defaultHierarchy: LocalDateTable_41ab533a-9368-47b2-8bd0-793d92e938a9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sales_Tool
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: e6e0b47e-f987-4cfd-a7ee-abb0c9c38962
+		summarizeBy: none
+		sourceColumn: Sales_Tool
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Salesmen = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Salesmen = Source{[Schema="dbo",Item="Dim_Salesmen"]}[Data],
+				    #"Replaced Value" = Table.ReplaceValue(dbo_Dim_Salesmen,null,"No Supervisor",Replacer.ReplaceValue,{"Supervisor_Name"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

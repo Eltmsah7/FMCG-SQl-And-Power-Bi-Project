@@ -1,0 +1,49 @@
+table Fact_Targets
+	lineageTag: 74c2a0d8-17ae-49f8-b1de-4e3c3923921d
+
+	column Salesman_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 719f0952-38cd-4c76-998f-221dd9669c0e
+		summarizeBy: none
+		sourceColumn: Salesman_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_Month
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 4d4f2a2e-140c-4b5a-9be9-11856911da02
+		summarizeBy: none
+		sourceColumn: Target_Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Target_Amount_EGP
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: 821d9e18-82a1-4348-b209-390cbacf3976
+		summarizeBy: sum
+		sourceColumn: Target_Amount_EGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Targets = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Fact_Targets = Source{[Schema="dbo",Item="Fact_Targets"]}[Data]
+				in
+				    dbo_Fact_Targets
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

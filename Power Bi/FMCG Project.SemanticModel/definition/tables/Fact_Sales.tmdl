@@ -1,0 +1,161 @@
+table Fact_Sales
+	lineageTag: b4cf36bc-5817-4375-9394-6ea7f70aa750
+
+	column Transaction_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 50fae989-cedd-40e3-856b-4c592cbe58d1
+		summarizeBy: count
+		sourceColumn: Transaction_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Key
+		dataType: dateTime
+		isNullable: false
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 1c3b6022-f99d-4c30-9f11-9e3de52346c5
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Store_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bc182dac-ec48-4370-a748-964d35416cdc
+		summarizeBy: none
+		sourceColumn: Store_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6be211dd-3242-4067-a95f-bb4e5180df17
+		summarizeBy: none
+		sourceColumn: Product_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesman_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: dca372d8-0189-4609-bac7-70bc4d531255
+		summarizeBy: none
+		sourceColumn: Salesman_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promo_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 279aca89-dfc7-41d0-a6d2-ec497add92f1
+		summarizeBy: none
+		sourceColumn: Promo_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Source
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: d471e53a-cf6a-48e2-99de-319fb9f45e50
+		summarizeBy: none
+		sourceColumn: Order_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity_Cases
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 389e580f-4efb-423e-9d8d-d674326cc9b0
+		summarizeBy: sum
+		sourceColumn: Quantity_Cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_Returned
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d19779ab-5854-4663-9c05-4d00b40b276c
+		summarizeBy: sum
+		sourceColumn: Qty_Returned
+
+		annotation SummarizationSetBy = Automatic
+
+	column Return_Reason
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 1a5c3dc7-d6ca-4d04-b6ac-29991d7d9e1b
+		summarizeBy: none
+		sourceColumn: Return_Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gross_Sales
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: ba43f056-3a4f-46eb-87fa-61fbb95201a9
+		summarizeBy: sum
+		sourceColumn: Gross_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_Amount
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: a9922dd5-d4a1-4bad-892e-7c66b234d3ca
+		summarizeBy: sum
+		sourceColumn: Discount_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_Sales
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: b8971076-0b72-418d-b695-8b76e95b33be
+		summarizeBy: sum
+		sourceColumn: Net_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: 1d7fd647-2963-46d2-ba78-465d78e000c8
+		summarizeBy: sum
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Fact_Sales = Source{[Schema="dbo",Item="Fact_Sales"]}[Data]
+				in
+				    dbo_Fact_Sales
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

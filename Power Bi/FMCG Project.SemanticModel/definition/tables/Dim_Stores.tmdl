@@ -1,0 +1,104 @@
+table Dim_Stores
+	lineageTag: 4ec96545-9481-4ef9-a1a2-f6535b1f7332
+
+	column Store_Key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0e0b3da2-b2e2-467e-90fc-73f96eb60cf0
+		summarizeBy: none
+		sourceColumn: Store_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_Name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: e4f46bde-5b90-4bcf-8a64-54571e901704
+		summarizeBy: none
+		sourceColumn: Store_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: a2c460bb-eac1-430b-b8cc-65bff06dc765
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_Grade
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 18d0213e-1b0e-4e00-9efb-458e595d3664
+		summarizeBy: none
+		sourceColumn: Store_Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 73a355cd-91e1-4643-b6ca-308f212ac2c4
+		summarizeBy: none
+		sourceColumn: Region_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Channel
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 5ef9f52c-90f3-482a-b350-d277de36fc0d
+		summarizeBy: none
+		sourceColumn: Sub_Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Term
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 6d102084-c00b-480a-aab8-d4a40298de0d
+		summarizeBy: none
+		sourceColumn: Payment_Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		sourceProviderType: decimal(9, 6)
+		lineageTag: 9e051bb2-cb43-4881-ab17-068f09d0064d
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		sourceProviderType: decimal(9, 6)
+		lineageTag: e722cabf-4ec4-4dee-96d0-58c67905457b
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Stores = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Stores = Source{[Schema="dbo",Item="Dim_Stores"]}[Data]
+				in
+				    dbo_Dim_Stores
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

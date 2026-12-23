@@ -1,0 +1,112 @@
+table Fact_Visits
+	lineageTag: fb275ba9-1870-4373-88d6-183519b8a70d
+
+	column Visit_ID
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a3606720-3607-439b-ab62-fc3c5d03e91a
+		summarizeBy: count
+		sourceColumn: Visit_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Key
+		dataType: dateTime
+		isNullable: false
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 5a4e7755-6a6c-459e-8b41-040ff6fd1e05
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Store_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 56541da5-4f98-4219-ac01-feaab279e9a0
+		summarizeBy: none
+		sourceColumn: Store_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesman_Key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a6ea6f29-8a95-47ab-9d16-5dafb248c8df
+		summarizeBy: none
+		sourceColumn: Salesman_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Ordered
+		dataType: string
+		sourceProviderType: char
+		lineageTag: 19755eb8-19e2-4e97-9e0d-7c87114164a5
+		summarizeBy: none
+		sourceColumn: Is_Ordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column OOS_Items_Count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2c222311-dec2-461e-8ab8-22b03d851769
+		summarizeBy: sum
+		sourceColumn: OOS_Items_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit_Duration_Minutes
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: db9f691d-55cb-4952-89bd-aa68b9b6c42f
+		summarizeBy: sum
+		sourceColumn: Visit_Duration_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column GPS_Distance_Check_Meters
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b20d0f7a-0d72-45a9-a6c9-2b87682545b0
+		summarizeBy: sum
+		sourceColumn: GPS_Distance_Check_Meters
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit_Type
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 2456fb6b-70f9-42d0-afc7-ee0e7c50bd58
+		summarizeBy: none
+		sourceColumn: Visit_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column GPS_Tier = SWITCH(TRUE(), Fact_Visits[GPS_Distance_Check_Meters] <= 100, "1. Valid GPS (<= 100m)", Fact_Visits[GPS_Distance_Check_Meters] <= 500, "2. Warning GPS (101-500m)", "3. High Risk (> 500m)")
+		dataType: string
+		lineageTag: 9fcadcbc-9240-4c65-89d7-894a7f4a24cd
+
+	partition Fact_Visits = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Fact_Visits = Source{[Schema="dbo",Item="Fact_Visits"]}[Data]
+				in
+				    dbo_Fact_Visits
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

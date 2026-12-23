@@ -1,0 +1,57 @@
+relationship f82e4f2a-0641-c6d4-2b71-cfb3fbd3f972
+	fromColumn: Fact_Sales.Promo_Key
+	toColumn: Dim_Promotions.Promo_Key
+
+relationship f2a2a5f8-d826-fb1c-5030-1fa406cab42c
+	fromColumn: Fact_Sales.Date_Key
+	toColumn: Dim_Calendar.Date_Key
+
+relationship fc7148a7-54f0-af40-66a1-06ee68b0b94e
+	fromColumn: Fact_Sales.Product_Key
+	toColumn: Dim_Products.Product_Key
+
+relationship 99c2029f-50fe-cae6-144a-04fc1dade80b
+	fromColumn: Fact_Sales.Store_Key
+	toColumn: Dim_Stores.Store_Key
+
+relationship 0238f247-9bf0-7b52-6fbc-0b6f95b126d6
+	fromColumn: Fact_Targets.Target_Month
+	toColumn: Dim_Calendar.Date_Key
+
+relationship 4c611e47-b3ec-dc15-4f5e-fa6920233c0c
+	fromColumn: Fact_Market_Share.Region_Key
+	toColumn: Dim_Geography.Region_Key
+
+relationship 476118bc-4c2c-ae98-1f87-db1910227682
+	fromColumn: Fact_Visits.Salesman_Key
+	toColumn: Dim_Salesmen.Salesman_Key
+
+relationship 3b8b443f-4a56-4131-a5d5-75fb85296eaf
+	fromColumn: Fact_Market_Share.Date_Key
+	toColumn: Dim_Calendar.Date_Key
+
+relationship d75e3b5e-7987-5619-2da7-1d635f0dd726
+	fromColumn: Fact_Sales.Salesman_Key
+	toColumn: Dim_Salesmen.Salesman_Key
+
+relationship 394d052e-469a-f04b-b0b9-aad600702602
+	fromColumn: Dim_Stores.Region_Key
+	toColumn: Dim_Geography.Region_Key
+
+relationship e4a00b58-3f1a-44cd-f3b7-2a3cc2ade293
+	fromColumn: Fact_Visits.Date_Key
+	toColumn: Dim_Calendar.Date_Key
+
+relationship 17456b39-5f6c-5518-cbf7-7fba12dc598d
+	fromColumn: Fact_Targets.Salesman_Key
+	toColumn: Dim_Salesmen.Salesman_Key
+
+relationship 5f6d3c8f-eda8-9785-8b3d-2680f683e621
+	fromColumn: Fact_Visits.Store_Key
+	toColumn: Dim_Stores.Store_Key
+
+relationship 6f6786c7-b705-4f4d-9781-9a200433fbcc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Salesmen.Hiring_Date
+	toColumn: LocalDateTable_41ab533a-9368-47b2-8bd0-793d92e938a9.Date
+

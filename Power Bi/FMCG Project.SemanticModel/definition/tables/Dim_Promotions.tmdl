@@ -1,0 +1,77 @@
+table Dim_Promotions
+	lineageTag: d1e52230-d0b1-4913-bba9-8c6fbb818e15
+
+	column Promo_Key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1ada3537-c03a-4f42-aecc-212fdbf70103
+		summarizeBy: none
+		sourceColumn: Promo_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promo_Name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: febfa49f-be89-4dcf-a28f-16d94cb0c78a
+		summarizeBy: none
+		sourceColumn: Promo_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount_Percentage
+		dataType: double
+		sourceProviderType: decimal(5, 2)
+		lineageTag: 70590a51-ef62-473a-bb79-386fb623a4be
+		summarizeBy: none
+		sourceColumn: Discount_Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Promo_Budget
+		dataType: double
+		sourceProviderType: decimal(15, 2)
+		lineageTag: 9a25c1c3-aa8e-4895-ba8d-d2fdb1146e60
+		summarizeBy: none
+		sourceColumn: Promo_Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Min_Qty_To_Apply
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 66dfe809-1d8a-4d02-847e-deff1eb85edd
+		summarizeBy: none
+		sourceColumn: Min_Qty_To_Apply
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promo_Objective
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: b25609f1-fa13-4e17-8639-7c1e95fd6943
+		summarizeBy: none
+		sourceColumn: Promo_Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Promotions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "Cola_FMCG"),
+				    dbo_Dim_Promotions = Source{[Schema="dbo",Item="Dim_Promotions"]}[Data]
+				in
+				    dbo_Dim_Promotions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
